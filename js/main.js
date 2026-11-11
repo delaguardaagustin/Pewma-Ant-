@@ -721,7 +721,6 @@ const PARTICIPANTES = [
   { pais: "Ecuador",   iso: "ECU", flag: "🇪🇨", anio: 2026, grupo: "Kiamaru",                           ig: "https://www.instagram.com/kiamaru_ec/" },
   { pais: "Perú",      iso: "PER", flag: "🇵🇪", anio: 2025, grupo: "Acuarelas del Perú",                ig: "https://www.instagram.com/acuarelasdelperu/" },
   { pais: "Bolivia",   iso: "BOL", flag: "🇧🇴", anio: 2026, grupo: "Estudio de Danza Pacha",            ig: "https://www.instagram.com/esdanz_pacha/" },
-  { pais: "Brasil",    iso: "BRA", flag: "🇧🇷", anio: 2027, grupo: "Grupo de Cultura Os Cariris",       ig: "https://www.instagram.com/os_cariris/" },
   { pais: "Paraguay",  iso: "PRY", flag: "🇵🇾", anio: 2025, grupo: "Tajy Poty",                         ig: "https://www.instagram.com/tajy.poty024/" },
   { pais: "Argentina", iso: "ARG", flag: "🇦🇷", anio: 2026, grupo: "Agrupación Folklórica De Raíz",     ig: "https://www.instagram.com/de.raiz.arg_/" },
   { pais: "Uruguay",   iso: "URY", flag: "🇺🇾", anio: 2027, grupo: "Ballet Folklórico Ypykuéra",        ig: "https://www.instagram.com/ypykuera.uy/" },
