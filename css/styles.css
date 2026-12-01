@@ -2179,6 +2179,20 @@ button:focus-visible {
   margin-bottom: 0.5rem;
 }
 
+.chilemap__flags {
+  display: inline-flex;
+  gap: 0.35em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+
+.chilemap__flags img {
+  width: 1.15em;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
 .chilemap__subtitle {
   text-align: center;
   color: var(--text-muted);
