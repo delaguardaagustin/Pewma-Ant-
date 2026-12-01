@@ -804,6 +804,10 @@ function initParticipantsMap() {
     linesSvg.appendChild(line);
   });
 
+  // Banderas como imagen: en Windows los emojis de bandera se ven como letras.
+  const banderaImg = (iso) =>
+    '<img class="flag-img" src="img/banderas/' + iso.toLowerCase() + '.svg" alt="" width="30" height="20" />';
+
   // --- Pin de Chile (sede) ---
   const chilePin = document.createElement("button");
   chilePin.className = "map-pin map-pin--host";
@@ -814,7 +818,7 @@ function initParticipantsMap() {
   map.appendChild(chilePin);
 
   const hostHtml =
-    '<span class="map-tooltip__flag">🇨🇱</span>' +
+    '<span class="map-tooltip__flag">' + banderaImg("CHL") + "</span>" +
     '<div class="map-tooltip__body">' +
     '<strong class="map-tooltip__country">Chile</strong>' +
     '<span class="map-tooltip__badge map-tooltip__badge--host">País anfitrión · Sede</span>' +
@@ -833,11 +837,11 @@ function initParticipantsMap() {
     pin.style.top = p.y + "%";
     pin.style.setProperty("--pin-color", COLORES_ANIO[p.anio]);
     pin.dataset.anio = p.anio;
-    pin.innerHTML = '<span class="map-pin__flag">' + p.flag + "</span>";
+    pin.innerHTML = '<span class="map-pin__flag">' + banderaImg(p.iso) + "</span>";
     pin.setAttribute("aria-label", p.pais + ", participó en " + p.anio + " con " + p.grupo + ". Abre su Instagram");
 
     const html =
-      '<span class="map-tooltip__flag">' + p.flag + "</span>" +
+      '<span class="map-tooltip__flag">' + banderaImg(p.iso) + "</span>" +
       '<div class="map-tooltip__body">' +
       '<strong class="map-tooltip__country">' + p.pais + "</strong>" +
       '<span class="map-tooltip__badge" style="background:' + COLORES_ANIO[p.anio] + '">Edición ' + p.anio + "</span>" +
