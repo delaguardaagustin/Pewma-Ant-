@@ -153,7 +153,7 @@ function initI18n() {
     "Ver más videos en nuestro canal de YouTube →": "See more videos on our YouTube channel →",
     // Mapas
     "Pasa el cursor —o toca en el móvil— sobre cada país para ver la agrupación y el año en que participó.": "Hover —or tap on mobile— over each country to see its group and the year it took part.",
-    "La ruta del festival · Enero 2027 🇨🇱": "The festival route · January 2027 🇨🇱",
+    "La ruta del festival · Enero 2027 🇨🇱 🇵🇪": "The festival route · January 2027 🇨🇱 🇵🇪",
     "Diez fechas recorriendo las comunas de Chile. Pincha una parada para ver a su agrupación en Instagram.": "Ten dates across the communes of Chile. Tap a stop to see its group on Instagram.",
     // Galería
     "Momentos que reflejan la magia, el color y la hermandad del Festival Pewma Antü. Haz clic en una foto para verla en grande.": "Moments that reflect the magic, color and fellowship of the Pewma Antü Festival. Click a photo to view it larger.",
