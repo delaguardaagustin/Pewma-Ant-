@@ -719,7 +719,7 @@ const PARTICIPANTES = [
   { pais: "Panamá",    iso: "PAN", flag: "🇵🇦", anio: 2027, grupo: "Academia Panamá y lo Nuestro",      ig: "https://www.instagram.com/panama_y_lonuestro/" },
   { pais: "Colombia",  iso: "COL", flag: "🇨🇴", anio: 2025, grupo: "Andares Colombianos",               ig: "https://www.instagram.com/andares_colombianos/" },
   { pais: "Ecuador",   iso: "ECU", flag: "🇪🇨", anio: 2026, grupo: "Kiamaru",                           ig: "https://www.instagram.com/kiamaru_ec/" },
-  { pais: "Perú",      iso: "PER", flag: "🇵🇪", anio: 2025, grupo: "Acuarelas del Perú",                ig: "https://www.instagram.com/acuarelasdelperu/" },
+  { pais: "Perú",      iso: "PER", flag: "🇵🇪", anio: 2025, tambien: [2027], grupo: "Acuarelas del Perú", ig: "https://www.instagram.com/acuarelasdelperu/" },
   { pais: "Bolivia",   iso: "BOL", flag: "🇧🇴", anio: 2026, grupo: "Estudio de Danza Pacha",            ig: "https://www.instagram.com/esdanz_pacha/" },
   { pais: "Paraguay",  iso: "PRY", flag: "🇵🇾", anio: 2025, grupo: "Tajy Poty",                         ig: "https://www.instagram.com/tajy.poty024/" },
   { pais: "Argentina", iso: "ARG", flag: "🇦🇷", anio: 2026, grupo: "Agrupación Folklórica De Raíz",     ig: "https://www.instagram.com/de.raiz.arg_/" },
@@ -801,6 +801,7 @@ function initParticipantsMap() {
     line.setAttribute("vector-effect", "non-scaling-stroke");
     line.setAttribute("class", "worldmap__line");
     line.dataset.anio = p.anio;
+    line.dataset.anios = [p.anio].concat(p.tambien || []).join(" ");
     linesSvg.appendChild(line);
   });
 
@@ -837,14 +838,17 @@ function initParticipantsMap() {
     pin.style.top = p.y + "%";
     pin.style.setProperty("--pin-color", COLORES_ANIO[p.anio]);
     pin.dataset.anio = p.anio;
+    pin.dataset.anios = [p.anio].concat(p.tambien || []).join(" ");
     pin.innerHTML = '<span class="map-pin__flag">' + banderaImg(p.iso) + "</span>";
-    pin.setAttribute("aria-label", p.pais + ", participó en " + p.anio + " con " + p.grupo + ". Abre su Instagram");
+    const anios = [p.anio].concat(p.tambien || []);
+    const aniosTxt = anios.length > 1 ? anios.slice(0, -1).join(", ") + " y " + anios[anios.length - 1] : String(p.anio);
+    pin.setAttribute("aria-label", p.pais + ", ediciones " + aniosTxt + ", con " + p.grupo + ". Abre su Instagram");
 
     const html =
       '<span class="map-tooltip__flag">' + banderaImg(p.iso) + "</span>" +
       '<div class="map-tooltip__body">' +
       '<strong class="map-tooltip__country">' + p.pais + "</strong>" +
-      '<span class="map-tooltip__badge" style="background:' + COLORES_ANIO[p.anio] + '">Edición ' + p.anio + "</span>" +
+      anios.map((a) => '<span class="map-tooltip__badge" style="background:' + COLORES_ANIO[a] + '">Edición ' + a + "</span>").join(" ") +
       '<span class="map-tooltip__group">' + p.grupo + "</span>" +
       '<span class="map-tooltip__link">Ver en Instagram →</span>' +
       "</div>";
@@ -870,10 +874,14 @@ function initParticipantsMap() {
 
   function aplicarFiltro(anio) {
     map.querySelectorAll(".map-pin[data-anio]").forEach((pin) => {
-      pin.classList.toggle("is-dimmed", anio && pin.dataset.anio !== anio);
+      const lista = (pin.dataset.anios || pin.dataset.anio).split(" ");
+      pin.classList.toggle("is-dimmed", !!anio && !lista.includes(anio));
+      pin.style.setProperty("--pin-color", COLORES_ANIO[anio && lista.includes(anio) ? anio : pin.dataset.anio]);
     });
     linesSvg.querySelectorAll("line").forEach((line) => {
-      line.setAttribute("stroke-opacity", anio ? (line.dataset.anio === anio ? "0.6" : "0.06") : "0.35");
+      const lista = (line.dataset.anios || line.dataset.anio).split(" ");
+      line.setAttribute("stroke-opacity", anio ? (lista.includes(anio) ? "0.6" : "0.06") : "0.35");
+      line.setAttribute("stroke", COLORES_ANIO[anio && lista.includes(anio) ? anio : line.dataset.anio]);
     });
   }
 
